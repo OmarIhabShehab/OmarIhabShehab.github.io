@@ -1,0 +1,14 @@
+# omarihabshehab.github.io
+
+My website: https://omarihabshehab.github.io
+
+The project list is read from GitHub each time the page opens, so a new public repository appears without any change here. The name, description, language, topics and website of the repository are used.
+
+| To do this | Do this on GitHub |
+|---|---|
+| Show a new project on the site | Make the repository public and give it a description |
+| Add it to the CV as well | Add the topic `cv` to the repository |
+| Keep a repository off the site | Add the topic `hide` |
+| Give a project a picture or better text | Add it to `KNOWN` in `js/data.js`, and its picture to `img/` |
+
+The CV page makes the PDF and the Word file in the browser from the same data. It stays on one page: if there are too many projects, the last ones are left out. Open `cv.html#edit` to choose projects and their order for one job, or to change or clear the phone number in that browser. The public number is `phone` in `js/data.js`.

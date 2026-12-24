@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omar Ihab CV</title>
+<meta name="description" content="One-page CV of Omar Ihab, as PDF or Word. Digital hardware, embedded systems and signal processing internships.">
+<link rel="canonical" href="https://omarihabshehab.github.io/cv.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="./">Omar Ihab</a><a href="./#projects">Projects</a><a class="opt" href="./#contact">Contact</a></div></nav>
+<header class="cvtop"><div class="wrap">
+  <p class="h" role="heading" aria-level="1" style="font:600 clamp(30px,4vw,44px)/1.1 Saira,sans-serif">CV</p>
+  <div class="btns"><button class="btn" id="pdf" disabled>Download PDF</button><button class="btn line" id="docx" disabled>Download Word</button></div>
+  <p id="status" role="status"></p>
+</div></header>
+<main class="cvmain">
+  <form id="edit" hidden onsubmit="return false">
+    <h2>Fit the CV to one job</h2>
+    <div class="f"><label for="focus">Put first<select id="focus"><option value="">Default order</option><option>Digital hardware</option><option>Embedded systems</option><option>Signal processing</option></select></label>
+    <label for="phone">Phone (changes stay in this browser)<input id="phone" type="tel" autocomplete="tel"></label></div>
+    <div id="choices" role="group" aria-label="Projects on the CV"></div>
+  </form>
+  <p id="note" hidden></p>
+  <article id="sheet" aria-label="CV preview"></article>
+</main>
+<script type="module" src="js/cv.js"></script>
+</body>
+</html>
