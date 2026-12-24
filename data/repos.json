@@ -1,174 +1,162 @@
 [
-    {
-        "name":  "antenna-motor-control",
-        "description":  "PI speed control of a real DC motor on an Arduino, and a lag-lead position controller for an antenna, in MATLAB and Simulink.",
-        "language":  "MATLAB",
-        "topics":  [
-                       "arduino",
-                       "control-systems",
-                       "dc-motor",
-                       "feedforward-control",
-                       "lead-lag-compensator",
-                       "matlab",
-                       "pid-controller",
-                       "root-locus",
-                       "simulink",
-                       "system-identification"
-                   ],
-        "homepage":  "https://omarihabshehab.github.io/antenna-motor-control/",
-        "html_url":  "https://github.com/OmarIhabShehab/antenna-motor-control",
-        "created_at":  "2026-12-23T11:31:02Z",
-        "pushed_at":  "2026-12-23T11:44:12Z",
-        "fork":  false,
-        "private":  false
-    },
-    {
-        "name":  "ghost-shift",
-        "description":  "A CPU scheduler you can play: FCFS, SJF, SRTF and priority scheduling as a haunted hotel game, in C++17 with Win32 and GDI+.",
-        "language":  "C++",
-        "topics":  [
-                       "cpp17",
-                       "cpu-scheduling",
-                       "education",
-                       "game",
-                       "gantt-chart",
-                       "gdiplus",
-                       "operating-systems",
-                       "scheduling-algorithms",
-                       "srtf-scheduling",
-                       "win32"
-                   ],
-        "homepage":  "https://omarihabshehab.github.io/ghost-shift/",
-        "html_url":  "https://github.com/OmarIhabShehab/ghost-shift",
-        "created_at":  "2026-12-23T08:56:58Z",
-        "pushed_at":  "2026-12-23T09:12:12Z",
-        "fork":  false,
-        "private":  false
-    },
-    {
-        "name":  "integral-transforms-as-spectral-expansions",
-        "description":  "Fourier, Laplace, Hankel and Mellin transforms derived from one formula: a 42-page report, an animated talk made with Manim, and numerical checks.",
-        "language":  "Python",
-        "topics":  [
-                       "complex-analysis",
-                       "integral-transforms",
-                       "manim",
-                       "mathematics",
-                       "mpmath",
-                       "partial-differential-equations",
-                       "python",
-                       "spectral-theory"
-                   ],
-        "homepage":  "https://omarihabshehab.github.io/integral-transforms-as-spectral-expansions/",
-        "html_url":  "https://github.com/OmarIhabShehab/integral-transforms-as-spectral-expansions",
-        "created_at":  "2026-12-23T02:50:01Z",
-        "pushed_at":  "2026-12-23T03:06:02Z",
-        "fork":  false,
-        "private":  false
-    },
-    {
-        "name":  "CoilGun",
-        "description":  "300-turn coil gun: force calculated with two field models, simulated in CST Studio Suite, built with an Arduino and a MOSFET, and measured from 240 fps video.",
-        "language":  "Python",
-        "topics":  [
-                       "arduino",
-                       "coilgun",
-                       "cst-studio-suite",
-                       "electromagnetics",
-                       "magnetostatics",
-                       "motion-tracking",
-                       "physics-simulation",
-                       "python"
-                   ],
-        "homepage":  "https://omarihabshehab.github.io/CoilGun/",
-        "html_url":  "https://github.com/OmarIhabShehab/CoilGun",
-        "created_at":  "2026-12-23T02:04:52Z",
-        "pushed_at":  "2026-12-23T02:09:49Z",
-        "fork":  false,
-        "private":  false
-    },
-    {
-        "name":  "OmarIhabShehab",
-        "description":  null,
-        "language":  "Python",
-        "topics":  [
-
-                   ],
-        "homepage":  null,
-        "html_url":  "https://github.com/OmarIhabShehab/OmarIhabShehab",
-        "created_at":  "2026-12-23T01:31:12Z",
-        "pushed_at":  "2026-12-23T13:31:46Z",
-        "fork":  false,
-        "private":  false
-    },
-    {
-        "name":  "32-Bit-Pipelined-Processor",
-        "description":  "32-bit ARM-subset 5-stage pipelined processor in SystemVerilog — full hazard handling: data forwarding, load-use stalling, and branch flushing. CIE 249, Zewail City.",
-        "language":  "SystemVerilog",
-        "topics":  [
-
-                   ],
-        "homepage":  null,
-        "html_url":  "https://github.com/OmarIhabShehab/32-Bit-Pipelined-Processor",
-        "created_at":  "2026-06-24T22:24:21Z",
-        "pushed_at":  "2026-12-23T01:41:16Z",
-        "fork":  false,
-        "private":  false
-    },
-    {
-        "name":  "Sensor-Signal-Conditioning-Circuit",
-        "description":  "K-Type thermocouple signal conditioning circuit — instrumentation amplifier, low-pass filter, and output scaling — simulated in Simulink and implemented on hardware",
-        "language":  null,
-        "topics":  [
-
-                   ],
-        "homepage":  null,
-        "html_url":  "https://github.com/OmarIhabShehab/Sensor-Signal-Conditioning-Circuit",
-        "created_at":  "2026-06-24T21:17:39Z",
-        "pushed_at":  "2026-12-23T01:40:31Z",
-        "fork":  false,
-        "private":  false
-    },
-    {
-        "name":  "PAM-Matched-Filter-BER-Analysis",
-        "description":  " Matched filter design and BER analysis of 2-PAM and 4-PAM systems over AWGN channels using MATLAB and Simulink",
-        "language":  "MATLAB",
-        "topics":  [
-
-                   ],
-        "homepage":  null,
-        "html_url":  "https://github.com/OmarIhabShehab/PAM-Matched-Filter-BER-Analysis",
-        "created_at":  "2026-06-24T18:36:22Z",
-        "pushed_at":  "2026-12-23T01:40:54Z",
-        "fork":  false,
-        "private":  false
-    },
-    {
-        "name":  "DSP-ECG-Denoising-Speech-Equalizer",
-        "description":  " ECG signal denoising and multi-band speech equalizer using MATLAB",
-        "language":  "MATLAB",
-        "topics":  [
-
-                   ],
-        "homepage":  null,
-        "html_url":  "https://github.com/OmarIhabShehab/DSP-ECG-Denoising-Speech-Equalizer",
-        "created_at":  "2026-06-24T18:09:00Z",
-        "pushed_at":  "2026-12-23T12:42:28Z",
-        "fork":  false,
-        "private":  false
-    },
-    {
-        "name":  "8-Bit-Microprocessor-PCB-SystemVerilog",
-        "description":  "Design and implementation of an 8-bit microprocessor using SystemVerilog, Logisim, and custom PCB realization.",
-        "language":  "SystemVerilog",
-        "topics":  [
-
-                   ],
-        "homepage":  null,
-        "html_url":  "https://github.com/OmarIhabShehab/8-Bit-Microprocessor-PCB-SystemVerilog",
-        "created_at":  "2026-06-22T23:23:05Z",
-        "pushed_at":  "2026-12-23T01:37:07Z",
-        "fork":  false,
-        "private":  false
-    }
+  {
+    "created_at": "2026-12-23T11:31:02Z",
+    "description": "PI speed control of a real DC motor on an Arduino, and a lag-lead position controller for an antenna, in MATLAB and Simulink.",
+    "fork": false,
+    "homepage": "https://omarihabshehab.github.io/antenna-motor-control/",
+    "html_url": "https://github.com/OmarIhabShehab/antenna-motor-control",
+    "language": "MATLAB",
+    "name": "antenna-motor-control",
+    "private": false,
+    "pushed_at": "2026-12-23T11:44:12Z",
+    "topics": [
+      "arduino",
+      "control-systems",
+      "dc-motor",
+      "feedforward-control",
+      "lead-lag-compensator",
+      "matlab",
+      "pid-controller",
+      "root-locus",
+      "simulink",
+      "system-identification"
+    ]
+  },
+  {
+    "created_at": "2026-12-23T08:56:58Z",
+    "description": "A CPU scheduler you can play: FCFS, SJF, SRTF and priority scheduling as a haunted hotel game, in C++17 with Win32 and GDI+.",
+    "fork": false,
+    "homepage": "https://omarihabshehab.github.io/ghost-shift/",
+    "html_url": "https://github.com/OmarIhabShehab/ghost-shift",
+    "language": "C++",
+    "name": "ghost-shift",
+    "private": false,
+    "pushed_at": "2026-12-23T09:12:12Z",
+    "topics": [
+      "cpp17",
+      "cpu-scheduling",
+      "education",
+      "game",
+      "gantt-chart",
+      "gdiplus",
+      "operating-systems",
+      "scheduling-algorithms",
+      "srtf-scheduling",
+      "win32"
+    ]
+  },
+  {
+    "created_at": "2026-12-23T02:50:01Z",
+    "description": "Fourier, Laplace, Hankel and Mellin transforms derived from one formula: a 42-page report, an animated talk made with Manim, and numerical checks.",
+    "fork": false,
+    "homepage": "https://omarihabshehab.github.io/integral-transforms-as-spectral-expansions/",
+    "html_url": "https://github.com/OmarIhabShehab/integral-transforms-as-spectral-expansions",
+    "language": "Python",
+    "name": "integral-transforms-as-spectral-expansions",
+    "private": false,
+    "pushed_at": "2026-12-23T03:06:02Z",
+    "topics": [
+      "complex-analysis",
+      "integral-transforms",
+      "manim",
+      "mathematics",
+      "mpmath",
+      "partial-differential-equations",
+      "python",
+      "spectral-theory"
+    ]
+  },
+  {
+    "created_at": "2026-12-23T02:04:52Z",
+    "description": "300-turn coil gun: force calculated with two field models, simulated in CST Studio Suite, built with an Arduino and a MOSFET, and measured from 240 fps video.",
+    "fork": false,
+    "homepage": "https://omarihabshehab.github.io/CoilGun/",
+    "html_url": "https://github.com/OmarIhabShehab/CoilGun",
+    "language": "Python",
+    "name": "CoilGun",
+    "private": false,
+    "pushed_at": "2026-12-23T02:09:49Z",
+    "topics": [
+      "arduino",
+      "coilgun",
+      "cst-studio-suite",
+      "electromagnetics",
+      "magnetostatics",
+      "motion-tracking",
+      "physics-simulation",
+      "python"
+    ]
+  },
+  {
+    "created_at": "2026-12-23T01:31:12Z",
+    "description": null,
+    "fork": false,
+    "homepage": null,
+    "html_url": "https://github.com/OmarIhabShehab/OmarIhabShehab",
+    "language": "Python",
+    "name": "OmarIhabShehab",
+    "private": false,
+    "pushed_at": "2026-12-24T11:26:34Z",
+    "topics": []
+  },
+  {
+    "created_at": "2026-06-24T22:24:21Z",
+    "description": "32-bit ARM-subset 5-stage pipelined processor in SystemVerilog — full hazard handling: data forwarding, load-use stalling, and branch flushing. CIE 249, Zewail City.",
+    "fork": false,
+    "homepage": null,
+    "html_url": "https://github.com/OmarIhabShehab/32-Bit-Pipelined-Processor",
+    "language": "SystemVerilog",
+    "name": "32-Bit-Pipelined-Processor",
+    "private": false,
+    "pushed_at": "2026-12-23T01:41:16Z",
+    "topics": []
+  },
+  {
+    "created_at": "2026-06-24T21:17:39Z",
+    "description": "K-Type thermocouple signal conditioning circuit — instrumentation amplifier, low-pass filter, and output scaling — simulated in Simulink and implemented on hardware",
+    "fork": false,
+    "homepage": null,
+    "html_url": "https://github.com/OmarIhabShehab/Sensor-Signal-Conditioning-Circuit",
+    "language": null,
+    "name": "Sensor-Signal-Conditioning-Circuit",
+    "private": false,
+    "pushed_at": "2026-12-23T01:40:31Z",
+    "topics": []
+  },
+  {
+    "created_at": "2026-06-24T18:36:22Z",
+    "description": " Matched filter design and BER analysis of 2-PAM and 4-PAM systems over AWGN channels using MATLAB and Simulink",
+    "fork": false,
+    "homepage": null,
+    "html_url": "https://github.com/OmarIhabShehab/PAM-Matched-Filter-BER-Analysis",
+    "language": "MATLAB",
+    "name": "PAM-Matched-Filter-BER-Analysis",
+    "private": false,
+    "pushed_at": "2026-12-23T01:40:54Z",
+    "topics": []
+  },
+  {
+    "created_at": "2026-06-24T18:09:00Z",
+    "description": " ECG signal denoising and multi-band speech equalizer using MATLAB",
+    "fork": false,
+    "homepage": null,
+    "html_url": "https://github.com/OmarIhabShehab/DSP-ECG-Denoising-Speech-Equalizer",
+    "language": "MATLAB",
+    "name": "DSP-ECG-Denoising-Speech-Equalizer",
+    "private": false,
+    "pushed_at": "2026-12-23T12:42:28Z",
+    "topics": []
+  },
+  {
+    "created_at": "2026-06-22T23:23:05Z",
+    "description": "Design and implementation of an 8-bit microprocessor using SystemVerilog, Logisim, and custom PCB realization.",
+    "fork": false,
+    "homepage": null,
+    "html_url": "https://github.com/OmarIhabShehab/8-Bit-Microprocessor-PCB-SystemVerilog",
+    "language": "SystemVerilog",
+    "name": "8-Bit-Microprocessor-PCB-SystemVerilog",
+    "private": false,
+    "pushed_at": "2026-12-23T01:37:07Z",
+    "topics": []
+  }
 ]
