@@ -1,0 +1,31 @@
+name: Refresh the saved project list
+
+# The site reads GitHub live. This copy is only used when GitHub does not answer.
+on:
+  schedule:
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read the repositories
+        run: |
+          gh api "users/OmarIhabShehab/repos?per_page=100&sort=created" \
+            --jq '[.[] | {name,description,language,topics,homepage,html_url,created_at,pushed_at,fork,private} | select(.name != "OmarIhabShehab.github.io")]' > new.json
+          test "$(jq length new.json)" -gt 0
+          jq . new.json > data/repos.json
+          rm new.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/repos.json
+          git diff --cached --quiet || (git commit -m "Refresh the saved project list" && git push)
