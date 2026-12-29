@@ -1,5 +1,28 @@
 [
   {
+    "created_at": "2026-12-29T05:57:53Z",
+    "description": "Two boards that send sound on a light beam, with AM on a 100 kHz carrier: PCB photos, an Arduino tester, MATLAB models and a PCM simulator.",
+    "fork": false,
+    "homepage": "https://omarihabshehab.github.io/lifi-audio-link/",
+    "html_url": "https://github.com/OmarIhabShehab/lifi-audio-link",
+    "language": "JavaScript",
+    "name": "lifi-audio-link",
+    "private": false,
+    "pushed_at": "2026-12-29T09:43:52Z",
+    "topics": [
+      "amplitude-modulation",
+      "analog-electronics",
+      "arduino",
+      "communication-systems",
+      "envelope-detector",
+      "kicad",
+      "li-fi",
+      "matlab",
+      "pcm",
+      "visible-light-communication"
+    ]
+  },
+  {
     "created_at": "2026-12-23T11:31:02Z",
     "description": "PI speed control of a real DC motor on an Arduino, and a lag-lead position controller for an antenna, in MATLAB and Simulink.",
     "fork": false,
@@ -8,7 +31,7 @@
     "language": "MATLAB",
     "name": "antenna-motor-control",
     "private": false,
-    "pushed_at": "2026-12-23T11:44:12Z",
+    "pushed_at": "2026-12-29T09:45:19Z",
     "topics": [
       "arduino",
       "control-systems",
@@ -31,7 +54,7 @@
     "language": "C++",
     "name": "ghost-shift",
     "private": false,
-    "pushed_at": "2026-12-23T09:12:12Z",
+    "pushed_at": "2026-12-29T09:45:19Z",
     "topics": [
       "cpp17",
       "cpu-scheduling",
@@ -54,7 +77,7 @@
     "language": "Python",
     "name": "integral-transforms-as-spectral-expansions",
     "private": false,
-    "pushed_at": "2026-12-23T03:06:02Z",
+    "pushed_at": "2026-12-29T09:45:20Z",
     "topics": [
       "complex-analysis",
       "integral-transforms",
@@ -75,7 +98,7 @@
     "language": "Python",
     "name": "CoilGun",
     "private": false,
-    "pushed_at": "2026-12-23T02:09:49Z",
+    "pushed_at": "2026-12-29T09:45:20Z",
     "topics": [
       "arduino",
       "coilgun",
@@ -96,7 +119,7 @@
     "language": "Python",
     "name": "OmarIhabShehab",
     "private": false,
-    "pushed_at": "2026-12-25T11:29:34Z",
+    "pushed_at": "2026-12-29T12:27:31Z",
     "topics": []
   },
   {
@@ -108,7 +131,7 @@
     "language": "SystemVerilog",
     "name": "32-Bit-Pipelined-Processor",
     "private": false,
-    "pushed_at": "2026-12-23T01:41:16Z",
+    "pushed_at": "2026-12-29T09:45:21Z",
     "topics": []
   },
   {
@@ -120,7 +143,7 @@
     "language": null,
     "name": "Sensor-Signal-Conditioning-Circuit",
     "private": false,
-    "pushed_at": "2026-12-23T01:40:31Z",
+    "pushed_at": "2026-12-29T09:45:20Z",
     "topics": []
   },
   {
@@ -156,7 +179,7 @@
     "language": "SystemVerilog",
     "name": "8-Bit-Microprocessor-PCB-SystemVerilog",
     "private": false,
-    "pushed_at": "2026-12-23T01:37:07Z",
+    "pushed_at": "2026-12-29T09:45:21Z",
     "topics": []
   }
 ]
