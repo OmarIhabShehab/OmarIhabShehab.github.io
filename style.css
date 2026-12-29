@@ -97,7 +97,7 @@ figcaption{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage,#name span,.btn{animation:none!important;transition:none}}
 
 .stage{position:relative}.pad{position:absolute;touch-action:none;cursor:crosshair}
-.chips{display:inline-flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 15px Archivo,sans-serif;cursor:pointer}.chips button:hover{border-color:var(--ch)}
+.chips{display:inline-flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 15px Archivo,sans-serif;cursor:pointer}.chips button:hover{border-color:var(--ch)}.chips [aria-pressed=true]{background:var(--ch);border-color:var(--ch);color:#0a1020;font-weight:600}
 .lab{grid-template-columns:minmax(0,1fr);gap:28px}.lab .txt{order:-1;max-width:46em}.lab .stage{aspect-ratio:5/2;min-height:380px;width:100%}
 .lab-row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;flex-basis:100%}.lab .see{flex-basis:320px}
 .formula label{font-weight:600}.formula input{flex:0 1 380px;height:44px;padding:0 14px;border-radius:8px;border:1.5px solid #53618b;background:var(--soft);color:var(--ink);font:500 17px Archivo,sans-serif}.formula output{color:var(--yellow)}

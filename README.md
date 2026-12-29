@@ -15,4 +15,4 @@ The CV page makes the PDF and the Word file in the browser from the same data. I
 
 Each project has a short animation in `js/scenes.js`. `scene` in `js/data.js` picks it and `see` is the sentence under it. A new repository gets a circuit drawn from its name until it has its own.
 
-Three cards use the projects themselves. `js/real.js` runs the Ghost Shift game, whose code is copied in `js/ghost-shift/`, and plays the motor recordings in `js/motor-data.js` over the bench photo. `js/lab.js` is the drawing and formula tool of the transforms card, and `js/transforms.js` holds its mathematics.
+Four cards use the projects themselves. `js/real.js` runs the Ghost Shift game, whose code is copied in `js/ghost-shift/`, and plays the motor recordings in `js/motor-data.js` over the bench photo. `js/lifi.js` draws the light link over photos of the two boards, with the waveforms in `js/lifi-data.js`. `js/lab.js` is the drawing and formula tool of the transforms card, and `js/transforms.js` holds its mathematics.
