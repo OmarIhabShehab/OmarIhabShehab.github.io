@@ -5,7 +5,7 @@ import { GhostHuntGame, FLOORS, POLICIES, NO_INPUT, activeAt, short } from "./gh
 import { Hotel, drawBuilding, COLORS, GHOSTS, VIEW } from "./ghost-shift/draw.js";
 
 const TAU = Math.PI * 2;
-const say = (c, s, x, y, size, col, align = "left", weight = 600) => { c.font = `${weight} ${size}px Archivo,sans-serif`; c.textAlign = align; c.textBaseline = "middle"; c.fillStyle = col; c.fillText(s, x, y); };
+export const say = (c, s, x, y, size, col, align = "left", weight = 600) => { c.font = `${weight} ${size}px Archivo,sans-serif`; c.textAlign = align; c.textBaseline = "middle"; c.fillStyle = col; c.fillText(s, x, y); };
 
 /* ---------- Ghost Shift ---------- */
 const FLOOR = 1, SPEED = 1.5;
@@ -60,7 +60,7 @@ const WIRE = {
   motor: [[355, 345], [320, 337], [280, 352], [245, 398], [205, 460], [160, 505]],
   encoder: [[152, 500], [190, 440], [240, 375], [290, 325], [350, 303], [410, 303]],
 };
-const smooth = (p) => { const o = []; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], d = p[i + 1], e = p[i + 2] || d; for (let u = 0; u < 1; u += 0.1) o.push([0, 1].map((j) => 0.5 * (2 * b[j] + (d[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * u * u + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * u * u * u))); } o.push(p.at(-1)); return o; };
+export const smooth = (p) => { const o = []; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], d = p[i + 1], e = p[i + 2] || d; for (let u = 0; u < 1; u += 0.1) o.push([0, 1].map((j) => 0.5 * (2 * b[j] + (d[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * u * u + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * u * u * u))); } o.push(p.at(-1)); return o; };
 const PATH = Object.fromEntries(Object.entries(WIRE).map(([k, p]) => [k, smooth(p)]));
 const ANGLE = Object.fromEntries(Object.entries(RUNS).map(([k, r]) => { let a = 0; return [k, r.rpm.map((v) => (a += (v / 60) * TAU * 0.01))]; }));
 

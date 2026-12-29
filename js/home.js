@@ -3,6 +3,7 @@ import { AREA, C, mount, unmount, isPaused, setPaused } from "./stage.js";
 import { startLink } from "./link.js";
 import { scene, skill, cpuState } from "./scenes.js";
 import { ghostShift, motorBench } from "./real.js";
+import { lifiLink } from "./lifi.js";
 import { labControls, startLab } from "./lab.js";
 const $ = (s) => document.querySelector(s);
 
@@ -20,10 +21,12 @@ const isNew = (p) => !p.known && Date.now() - new Date(p.created) < 45 * 864e5;
 const title = (s) => esc(s).replace(/\S*-\S*/g, (w) => (w.length < 16 ? `<span class="nb">${w}</span>` : w));
 const see = (p) => p.see || "A circuit drawn from this repository's name.";
 const POLICY = `<span class="chips" role="group" aria-label="Scheduling policy">${["FCFS", "SJF", "SRTF", "Priority"].map((n, i) => `<button type="button" data-policy="${i}">${n}</button>`).join("")}</span>`;
+const WAYS = `<span class="chips" role="group" aria-label="How the sound travels"><button type="button" data-way="am" aria-pressed="false">100 kHz carrier</button><button type="button" data-way="bb" aria-pressed="false">No carrier</button><button type="button" data-listen aria-pressed="false">Listen</button></span>`;
+const OWN = { ghost: ghostShift, motor: motorBench, lifi: lifiLink };
 const card = (p, wide, flip) => `<article class="card${wide ? " wide" : ""}${flip ? " flip" : ""}${p.lab ? " lab" : ""}" style="--ch:${AREA[p.area] || C.green}" data-id="${esc(p.id)}">
   <figure><div class="stage"><canvas role="img" aria-label="Animation. ${esc(see(p))}"></canvas>${p.img ? `<img src="img/${p.img}" alt="${esc(p.alt)}" loading="lazy" hidden>` : ""}${p.lab ? '<div class="pad" aria-hidden="true"></div>' : ""}</div>
   <figcaption>${p.img ? `<span class="seg" role="group" aria-label="View"><button type="button" data-v="0" aria-pressed="true">How it works</button><button type="button" data-v="1" aria-pressed="false">Picture</button></span>` : ""}<span class="see">${esc(p.see || "")}</span>
-  ${p.scene === "ghost" ? POLICY : ""}${p.lab ? labControls : ""}
+  ${p.scene === "ghost" ? POLICY : p.scene === "lifi" ? WAYS : ""}${p.lab ? labControls : ""}
   ${p.scene === "cpu" ? `<form class="cpu"><label class="vh" for="x">First number</label><input id="x" type="number" min="0" max="127" value="${cpuState.x}" inputmode="numeric"><span>+</span><label class="vh" for="y">Second number</label><input id="y" type="number" min="0" max="127" value="${cpuState.y}" inputmode="numeric"><button class="btn small">Run</button><output id="sum"></output></form>` : ""}</figcaption></figure>
   <div class="txt"><p class="meta">${isNew(p) ? '<b class="new">New</b>' : ""}<span class="area">${esc(p.area)}</span> ${esc(p.dates)}</p>
   <h3><a href="${esc(p.url)}">${title(p.name)}</a></h3>
@@ -41,9 +44,9 @@ function draw() {
   found.forEach((p, i) => { if (p.big || (!i && !p.known)) { big.add(p); list.push(p); } else if (half) { list.push(half, p); half = null; } else half = p; });
   if (half) { big.add(half); list.push(half); }
   let side = 0;
-  document.querySelectorAll("#grid canvas").forEach(unmount); views = {};
+  document.querySelectorAll("#grid canvas").forEach(unmount); Object.values(views).forEach((v) => v.own?.stop?.()); views = {};
   $("#grid").innerHTML = list.map((p) => card(p, big.has(p), big.has(p) && !p.lab && side++ % 2 === 1)).join("");
-  $("#grid").querySelectorAll(".card").forEach((el, i) => { const p = list[i], canvas = el.querySelector("canvas"), own = p.scene === "ghost" ? ghostShift() : p.scene === "motor" ? motorBench() : null;
+  $("#grid").querySelectorAll(".card").forEach((el, i) => { const p = list[i], canvas = el.querySelector("canvas"), own = OWN[p.scene]?.();
     views[p.id] = p.lab ? startLab(el, AREA[p.area]) : own ? mount(canvas, own.draw, own.still) : mount(canvas, ...scene(p, AREA[p.area] || C.green));
     if (own) { own.view = views[p.id]; views[p.id].own = own; } });
 }
@@ -53,11 +56,16 @@ function choose(a) {
 }
 $("#filter").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { choose(b.dataset.a); requestAnimationFrame(() => setTimeout(() => $("#filter [aria-pressed=true]")?.focus({ preventScroll: true }), 60)); } });
 $("#grid").addEventListener("click", (e) => {
-  const q = e.target.closest("[data-policy]");
-  if (q) { const el = q.closest(".card"), v = views[el.dataset.id]; el.querySelector('[data-v="0"]').click(); v.own.choose(+q.dataset.policy); v.restart(); return; }
+  const q = e.target.closest("[data-policy],[data-way],[data-listen]");
+  if (q) {
+    const el = q.closest(".card"), v = views[el.dataset.id]; el.querySelector('[data-v="0"]').click();
+    if (q.matches("[data-listen]")) return void v.own.listen(q);
+    v.own.choose(q.dataset.way ?? +q.dataset.policy); v.restart(); el.querySelectorAll("[data-way]").forEach((x) => x.setAttribute("aria-pressed", x === q)); return;
+  }
   const b = e.target.closest("[data-v]"); if (!b) return;
   const el = b.closest(".card"), pic = b.dataset.v === "1";
   el.querySelector("canvas").hidden = pic; const pad = el.querySelector(".pad"); if (pad) pad.hidden = pic; el.querySelector("img").hidden = !pic;
+  const p = all.find((x) => x.id === el.dataset.id); if (p.note) el.querySelector(".see").textContent = pic ? p.note : p.see;
   b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
 });
 $("#grid").addEventListener("submit", (e) => {
