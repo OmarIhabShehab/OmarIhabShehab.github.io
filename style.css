@@ -63,9 +63,9 @@ figcaption{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding-
 /* skills */
 .soft{background:var(--soft)}
 .say{color:var(--dim);font-size:clamp(17px,1.4vw,20px);max-width:36em;margin-top:18px}
-#skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,56px)}
+#skills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(28px,4vw,56px)}
 #skills>div{padding-right:22px}#skills canvas{display:block;width:calc(100% + 22px);height:clamp(90px,11vw,150px)}
-#skills h3{font-size:clamp(21px,1.7vw,25px);font-weight:700;color:var(--ch);margin:22px 0 12px;min-height:2.1em}
+#skills h3{font-size:clamp(21px,1.7vw,25px);font-weight:700;color:var(--ch);margin:22px 0 12px;min-height:3.2em}
 #skills li{padding:7px 0;border-top:1px solid var(--line)}
 
 /* education */
@@ -92,7 +92,7 @@ figcaption{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding-
 #choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}#choices label{min-height:44px;display:flex;gap:10px;align-items:center}#choices input{width:20px;height:20px;accent-color:var(--yellow)}
 
 @supports(animation-timeline:view()){html:not(.still) .stage{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 34%}@keyframes rise{from{transform:perspective(1100px) rotateX(16deg) scale(.88);transform-origin:50% 100%}to{transform:none;transform-origin:50% 100%}}}
-@media(max-width:940px){.wide,.flip{grid-template-columns:minmax(0,1fr);gap:24px}.flip figure{order:0}#skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 0}.edu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:940px){.wide,.flip{grid-template-columns:minmax(0,1fr);gap:24px}.flip figure{order:0}#skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 0}#skills>div:first-child{grid-column:1/-1}#skills h3{min-height:0}.edu{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){#grid,#skills,#courses{grid-template-columns:minmax(0,1fr)}#skills>div{padding:0}#skills canvas{width:100%}#skills h3{min-height:0}nav .opt{display:none}.btns{gap:9px}.btn{padding:0 17px;font-size:16px}.intro p{flex-basis:100%}#link{min-height:240px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage,#name span,.btn{animation:none!important;transition:none}}
 
