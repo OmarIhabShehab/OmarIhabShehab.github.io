@@ -95,7 +95,7 @@ export const KNOWN = {
 // Team projects that live in a teammate's account, so GitHub does not list them with mine. They come first.
 const SHARED = [{
   id: "khatwa", known: true, team: true, onCv: true, cv: 0.5, created: "2026-12-25T21:50:53Z",
-  name: "Khatwa, a Coach in Your Pocket", area: "Machine learning", scene: "khatwa", see: "Real recordings from our phones and the real answers of our six-activity model, for people it never trained on. The person is a drawing.", img: "khatwa.jpg", alt: "Opening slide of the 3D talk: six figures walk, jog, climb stairs up and down, sit and stand, each with a phone in the pocket, above the names of the four team members", big: true,
+  name: "Khatwa, a Coach in Your Pocket", area: "Machine learning", scene: "khatwa", see: "Daily activities: real recordings from our phones and the real answers of our six-activity model. Exercises: every test window of our eleven-activity model, mistakes last. All from people left out of training. The person and the count are a drawing.", img: "khatwa.jpg", alt: "Opening slide of the 3D talk: six figures walk, jog, climb stairs up and down, sit and stand, each with a phone in the pocket, above the names of the four team members", big: true,
   text: "A phone in your pocket knows what you are doing: six daily activities and five exercises, with a coach that counts aloud. It was right in 94.6% of the windows from people left out of training. Only four people have been tested so far.",
   tools: "Python, Java, Android, SVM, tree ensembles, Three.js", dates: "Fall 2026",
   points: ["Worked in a team of four on an Android app that recognizes eleven activities from motion sensors: 94.6% accuracy on people left out of training (four tested)."],
