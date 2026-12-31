@@ -9,12 +9,13 @@ export const ME = {
   linkedin: "linkedin.com/in/omarihabshehab",
   github: "github.com/OmarIhabShehab",
   site: "omarihabshehab.github.io",
-  summary: "Third-year engineering student seeking an internship in digital hardware, embedded systems or signal processing. Projects include two SystemVerilog processors, Arduino motor control and MATLAB ECG filters.",
+  summary: "Third-year engineering student focusing on machine learning and deep learning, seeking an internship in AI, signal processing or embedded systems. Projects include activity recognition on a phone, two SystemVerilog processors and Arduino motor control.",
   school: "Zewail City of Science and Technology",
   schoolDates: "Aug 2024 – Aug 2028 (expected)",
   degree: "B.Sc. in Communications and Information Engineering",
   coursework: "Computer Architecture, Digital Signal Processing, Signals and Systems, Control Systems, Circuits and Electronics, Electromagnetic Fields and Waves, Operating Systems, Data Structures and Algorithms",
   skills: [
+    ["Machine learning and deep learning", "classification, SVM, random forests, time-series features"],
     ["Digital hardware", "SystemVerilog, RTL design, computer architecture, PCB design, ModelSim, Proteus"],
     ["Embedded systems and control", "Arduino, PI control, DC motor control, MOSFET switching circuits"],
     ["Signal processing", "FIR and IIR filter design, matched filters, bit error rate (BER) analysis"],
@@ -91,6 +92,16 @@ export const KNOWN = {
   },
 };
 
+// Team projects that live in a teammate's account, so GitHub does not list them with mine. They come first.
+const SHARED = [{
+  id: "khatwa", known: true, team: true, onCv: true, cv: 0.5, created: "2026-12-25T21:50:53Z",
+  name: "Khatwa, a Coach in Your Pocket", area: "Machine learning", scene: "khatwa", see: "Real recordings from our phones and the real answers of our six-activity model, for people it never trained on. The person is a drawing.", img: "khatwa.jpg", alt: "Opening slide of the 3D talk: six figures walk, jog, climb stairs up and down, sit and stand, each with a phone in the pocket, above the names of the four team members", big: true,
+  text: "A phone in your pocket knows what you are doing: six daily activities and five exercises, with a coach that counts aloud. It was right in 94.6% of the windows from people left out of training. Only four people have been tested so far.",
+  tools: "Python, Java, Android, SVM, tree ensembles, Three.js", dates: "Fall 2026",
+  points: ["Worked in a team of four on an Android app that recognizes eleven activities from motion sensors: 94.6% accuracy on people left out of training (four tested)."],
+  url: "https://github.com/MohamedO6/khatwa", code: "Code of the talk and first app", more: ["https://github.com/MohamedO6/khatwa-coach-app", "Code of the coach app"], live: "https://khatwa-rouge.vercel.app", liveText: "Open the 3D talk",
+}];
+
 const API = `https://api.github.com/users/${ME.user}/repos?per_page=100&sort=created`;
 const KEY = "repos-v1", FRESH = 2 * 60 * 1000;
 const CONTROL = ["cv", "hide"]; // topics that steer the site and are not shown
@@ -126,15 +137,16 @@ export function toProject(r) {
 }
 
 function clean(repos) {
-  return repos
+  const mine = repos
     .filter((r) => !r.fork && !r.private && r.name !== ME.user && r.name.toLowerCase() !== ME.site && !(r.topics || []).includes("hide"))
     .map(toProject);
+  return [...SHARED.map((p) => ({ ...p })), ...mine];
 }
 
-// Order: repositories without hand-written details first (they are the newest work), then the known ones in the order above.
+// Order: shared team projects, then repositories without hand-written details first (they are the newest work), then the known ones in the order above.
 function order(list) {
-  const rank = Object.keys(KNOWN);
-  return list.sort((a, b) => a.known - b.known || (a.known ? rank.indexOf(a.id) - rank.indexOf(b.id) : b.created.localeCompare(a.created)));
+  const rank = Object.keys(KNOWN), shared = (p) => SHARED.some((s) => s.id === p.id);
+  return list.sort((a, b) => shared(b) - shared(a) || a.known - b.known || (a.known ? rank.indexOf(a.id) - rank.indexOf(b.id) : b.created.localeCompare(a.created)));
 }
 
 /** Reads GitHub now; falls back to the last good answer in this browser, then to the copy saved with the site. */

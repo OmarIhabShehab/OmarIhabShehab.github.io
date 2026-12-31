@@ -1,6 +1,6 @@
 // Runs every canvas on the page: one clock, only what is on screen, and one switch to stop it all.
-export const C = { ink: "#edf2ff", dim: "#93a0c2", faint: "#2a3658", panel: "#16203a", ground: "#0c1326", yellow: "#ffd145", cyan: "#45cfff", pink: "#ff6aa9", green: "#56e39f", violet: "#b9a2ff" };
-export const AREA = { Hardware: C.yellow, "Embedded and control": C.cyan, "Signal processing": C.pink, Software: C.green, Mathematics: C.violet };
+export const C = { ink: "#edf2ff", dim: "#93a0c2", faint: "#2a3658", panel: "#16203a", ground: "#0c1326", yellow: "#ffd145", cyan: "#45cfff", pink: "#ff6aa9", green: "#56e39f", violet: "#b9a2ff", orange: "#ff9a5c" };
+export const AREA = { "Machine learning": C.orange, Hardware: C.yellow, "Embedded and control": C.cyan, "Signal processing": C.pink, Software: C.green, Mathematics: C.violet };
 
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const ease = (x) => ((x = clamp(x)), x * x * (3 - 2 * x));

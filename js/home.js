@@ -4,6 +4,7 @@ import { startLink } from "./link.js";
 import { scene, skill, cpuState } from "./scenes.js";
 import { ghostShift, motorBench } from "./real.js";
 import { lifiLink } from "./lifi.js";
+import { khatwa, ACTIVITIES } from "./khatwa.js";
 import { labControls, startLab } from "./lab.js";
 const $ = (s) => document.querySelector(s);
 
@@ -22,17 +23,18 @@ const title = (s) => esc(s).replace(/\S*-\S*/g, (w) => (w.length < 16 ? `<span c
 const see = (p) => p.see || "A circuit drawn from this repository's name.";
 const POLICY = `<span class="chips" role="group" aria-label="Scheduling policy">${["FCFS", "SJF", "SRTF", "Priority"].map((n, i) => `<button type="button" data-policy="${i}">${n}</button>`).join("")}</span>`;
 const WAYS = `<span class="chips" role="group" aria-label="How the sound travels"><button type="button" data-way="am" aria-pressed="false">100 kHz carrier</button><button type="button" data-way="bb" aria-pressed="false">No carrier</button><button type="button" data-listen aria-pressed="false">Listen</button></span>`;
-const OWN = { ghost: ghostShift, motor: motorBench, lifi: lifiLink };
+const DOING = `<span class="chips" role="group" aria-label="Activity">${ACTIVITIES.map(([id, n]) => `<button type="button" data-way="${id}" aria-pressed="false">${n}</button>`).join("")}</span>`;
+const OWN = { khatwa, ghost: ghostShift, motor: motorBench, lifi: lifiLink };
 const card = (p, wide, flip) => `<article class="card${wide ? " wide" : ""}${flip ? " flip" : ""}${p.lab ? " lab" : ""}" style="--ch:${AREA[p.area] || C.green}" data-id="${esc(p.id)}">
   <figure><div class="stage"><canvas role="img" aria-label="Animation. ${esc(see(p))}"></canvas>${p.img ? `<img src="img/${p.img}" alt="${esc(p.alt)}" loading="lazy" hidden>` : ""}${p.lab ? '<div class="pad" aria-hidden="true"></div>' : ""}</div>
   <figcaption>${p.img ? `<span class="seg" role="group" aria-label="View"><button type="button" data-v="0" aria-pressed="true">How it works</button><button type="button" data-v="1" aria-pressed="false">Picture</button></span>` : ""}<span class="see">${esc(p.see || "")}</span>
-  ${p.scene === "ghost" ? POLICY : p.scene === "lifi" ? WAYS : ""}${p.lab ? labControls : ""}
+  ${p.scene === "ghost" ? POLICY : p.scene === "lifi" ? WAYS : p.scene === "khatwa" ? DOING : ""}${p.lab ? labControls : ""}
   ${p.scene === "cpu" ? `<form class="cpu"><label class="vh" for="x">First number</label><input id="x" type="number" min="0" max="127" value="${cpuState.x}" inputmode="numeric"><span>+</span><label class="vh" for="y">Second number</label><input id="y" type="number" min="0" max="127" value="${cpuState.y}" inputmode="numeric"><button class="btn small">Run</button><output id="sum"></output></form>` : ""}</figcaption></figure>
   <div class="txt"><p class="meta">${isNew(p) ? '<b class="new">New</b>' : ""}<span class="area">${esc(p.area)}</span> ${esc(p.dates)}</p>
   <h3><a href="${esc(p.url)}">${title(p.name)}</a></h3>
   ${p.text ? `<p>${esc(p.text)}</p>` : ""}
   ${p.tools ? `<ul class="tools" aria-label="Tools">${p.tools.split(", ").map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-  <p class="links"><a href="${esc(p.url)}">${p.known ? "Code and report" : "Code on GitHub"}</a>${p.live ? `<a href="${esc(p.live)}">Open the live site</a>` : ""}</p></div></article>`;
+  <p class="links"><a href="${esc(p.url)}">${esc(p.code || (p.known ? "Code and report" : "Code on GitHub"))}</a>${p.more ? `<a href="${esc(p.more[0])}">${esc(p.more[1])}</a>` : ""}${p.live ? `<a href="${esc(p.live)}">${esc(p.liveText || "Open the live site")}</a>` : ""}</p></div></article>`;
 
 let all = [], pick = "All", views = {};
 function draw() {
@@ -81,8 +83,8 @@ loadProjects().then(({ projects, source }) => {
   $("#live").classList.toggle("ok", source === "live");
 }).catch(() => { $("#live").innerHTML = `The project list did not load. <a href="https://${ME.github}?tab=repositories">See it on GitHub</a>.`; });
 
-/* ---------- skills: the same signal in four forms ---------- */
-const ORDER = [["Signal processing", "Signal processing", 0], ["Digital hardware", "Hardware", 1], ["Embedded systems and control", "Embedded and control", 2], ["Programming and simulation", "Software", 3]];
+/* ---------- skills: the same signal in five forms ---------- */
+const ORDER = [["Machine learning and deep learning", "Machine learning", 4], ["Signal processing", "Signal processing", 0], ["Digital hardware", "Hardware", 1], ["Embedded systems and control", "Embedded and control", 2], ["Programming and simulation", "Software", 3]];
 $("#skills").innerHTML = ORDER.map(([h, a]) => `<div style="--ch:${AREA[a]}"><canvas aria-hidden="true"></canvas><h3>${h}</h3><ul>${ME.skills.find(([n]) => n === h)[1].split(", ").map((x) => `<li>${esc(x[0].toUpperCase() + x.slice(1))}</li>`).join("")}</ul></div>`).join("");
 $("#skills").querySelectorAll("canvas").forEach((c, i) => mount(c, skill(ORDER[i][2], AREA[ORDER[i][1]]), 2));
 $("#courses").innerHTML = ME.coursework.split(", ").map((c) => `<li>${c}</li>`).join("");

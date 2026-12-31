@@ -2,6 +2,7 @@
 import { C, clamp, ease, hash, gauss } from "./stage.js";
 import { pulse } from "./link.js";
 import { COIL } from "./coil-data.js";
+import { RECORDINGS } from "./khatwa-data.js";
 
 const TAU = Math.PI * 2;
 const hex = (v) => v.toString(16).toUpperCase().padStart(2, "0");
@@ -182,12 +183,14 @@ function board(name) {
   return (s, t) => P.forEach((p, i) => { s.path(p, C.faint, 3); const f = (t * 0.28 + rnd(i + 200)) % 1.3, tail = []; for (let k = 0; k <= 10; k++) tail.push(along(p, f - 0.16 + k * 0.016)); if (f < 1.16) s.path(tail, s.color, 3.5, true); const [x, y] = p[3]; s.dot(x, y, 7, f > 0.95 && f < 1.25 ? s.color : C.faint); s.dot(x, y, 3, C.ground); });
 }
 
-/* ---------- the skills strip: one signal, four forms ---------- */
+const WALK = RECORDINGS[0].signal;
+/* ---------- the skills strip: one signal, five forms ---------- */
 const strip = [
   (u) => Math.sin(u * 1.1) * 0.75,
   (u) => (hash(Math.floor(u / 1.4) + 60) > 0.5 ? 0.8 : -0.8),
   (u) => { const x = u / 1.1, d = 0.5 + 0.35 * Math.sin(Math.floor(x) * 0.7); return x - Math.floor(x) < d ? 0.8 : -0.8; },
   (u) => Math.round(Math.sin(u * 0.8) * 4) / 5,
+  (u) => WALK[(((Math.round(u * 14) % 1024) + 1024) % 1024)] / 125, // a real walk, felt by a phone in a pocket
 ];
 export const skill = (i, color) => (c, w, h, t) => { const p = []; for (let x = 0; x <= w; x += 1.5) p.push([x, h / 2 - strip[i](x / 20 - t * 1.6) * h * 0.36]); c.lineJoin = "round"; for (const [lw, a] of [[9, 0.14], [2.5, 1]]) { c.globalAlpha = a; c.lineWidth = lw; c.strokeStyle = color; c.beginPath(); p.forEach(([x, y], j) => (j ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); } c.globalAlpha = 1; };
 

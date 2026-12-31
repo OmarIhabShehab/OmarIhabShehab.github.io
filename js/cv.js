@@ -64,7 +64,7 @@ function pdf(JsPDF, blocks, SIZE) {
       for (const [t, url] of b.links || []) { font(false); doc.link(L + width(b.s.slice(0, b.s.indexOf(t))), y - LEAD, width(t), LEAD, { url }); }
     }
   }
-  doc.setProperties({ title: "Omar Ihab CV", author: ME.name, subject: "Hardware, embedded systems and signal processing internships" });
+  doc.setProperties({ title: "Omar Ihab CV", author: ME.name, subject: "Machine learning, signal processing and embedded systems internships" });
   doc.setLanguage("en-US");
   // The Word file runs a little longer than the PDF at 10 pt, so that size keeps 45 pt free for it.
   return { doc, fits: y <= 841.89 - 48 - (SIZE === 10 ? 45 : 0) };
